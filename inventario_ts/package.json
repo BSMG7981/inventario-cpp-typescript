@@ -1,0 +1,20 @@
+{
+  "name": "inventario-ts",
+  "version": "1.0.0",
+  "description": "Sistema de inventario de productos en TypeScript para comparacion con C++.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "ts-node src/main.ts",
+    "dev:web": "vite",
+    "build:web": "tsc -p tsconfig.web.json && vite build",
+    "preview:web": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0"
+  }
+}

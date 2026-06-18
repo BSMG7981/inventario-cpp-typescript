@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventario de Productos</title>
+    <script type="module" crossorigin src="/assets/index-BrsmNnEu.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-2dDxJvy9.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>Inventario de Productos</h1>
+        <p>Administracion web del inventario reutilizando el mismo servicio y las mismas validaciones del proyecto por consola.</p>
+      </header>
+
+      <div class="layout">
+        <section class="panel" aria-labelledby="form-title">
+          <h2 id="form-title">Agregar producto</h2>
+          <form id="producto-form" class="form-grid">
+            <div class="field">
+              <label for="producto-id">ID</label>
+              <input id="producto-id" name="id" type="number" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="producto-nombre">Nombre</label>
+              <input id="producto-nombre" name="nombre" type="text" />
+            </div>
+            <div class="field">
+              <label for="producto-categoria">Categoria</label>
+              <input id="producto-categoria" name="categoria" type="text" />
+            </div>
+            <div class="field">
+              <label for="producto-precio">Precio</label>
+              <input id="producto-precio" name="precio" type="number" step="0.01" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="producto-cantidad">Cantidad</label>
+              <input id="producto-cantidad" name="cantidad" type="number" inputmode="numeric" />
+            </div>
+            <button type="submit">Agregar producto</button>
+          </form>
+        </section>
+
+        <section class="operations">
+          <section class="panel" aria-labelledby="operations-title">
+            <h2 id="operations-title">Operaciones</h2>
+            <div class="operation-group">
+              <button id="btn-valor-total" type="button">Valor total</button>
+              <button id="btn-mas-caro" type="button">Producto mas caro</button>
+              <button id="btn-mayor-valor" type="button">Mayor valor acumulado</button>
+            </div>
+
+            <div class="inline-controls" aria-label="Buscar producto por ID">
+              <input id="buscar-id" type="number" inputmode="numeric" placeholder="ID a buscar" />
+              <span aria-hidden="true"></span>
+              <button id="btn-buscar" type="button">Buscar</button>
+            </div>
+
+            <div class="inline-controls" aria-label="Actualizar cantidad">
+              <input id="actualizar-id" type="number" inputmode="numeric" placeholder="ID" />
+              <input id="actualizar-cantidad" type="number" inputmode="numeric" placeholder="Nueva cantidad" />
+              <button id="btn-actualizar" type="button">Actualizar</button>
+            </div>
+
+            <div class="inline-controls" aria-label="Productos con bajo stock">
+              <input id="limite-stock" type="number" inputmode="numeric" placeholder="Limite de stock" />
+              <span aria-hidden="true"></span>
+              <button id="btn-bajo-stock" type="button">Bajo stock</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="table-title">
+            <h2 id="table-title">Productos</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoria</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Valor total</th>
+                  </tr>
+                </thead>
+                <tbody id="productos-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="messages-title">
+            <h2 id="messages-title">Mensajes</h2>
+            <div id="mensajes" class="messages" aria-live="polite"></div>
+            <button id="btn-limpiar" class="secondary" type="button">Limpiar mensajes</button>
+          </section>
+        </section>
+      </div>
+    </main>
+
+  </body>
+</html>
